@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>发布商品</h2>
+<form method="POST" enctype="multipart/form-data">
+    标题：<input name="title" required><br>
+    描述：<textarea name="description" required></textarea><br>
+    价格：<input name="price" type="number" step="0.01" required><br>
+    分类：<input name="category" placeholder="如：教材、电子、日用品"><br>
+    图片：<input name="image" type="file" accept="image/*"><br>
+    <button type="submit">发布</button>
+</form>
+{% endblock %}

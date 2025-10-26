@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>我的私信</h2>
+
+<h3>收到的</h3>
+{% for m in received %}
+<p><strong>来自：{{ m.sender.username }}</strong> - {{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+<p>{{ m.content }}</p>
+<a href="{{ url_for('message_thread', msg_id=m.id) }}">查看对话/回复</a>
+<hr>
+{% else %}
+<p>暂无收到私信</p>
+{% endfor %}
+
+<h3>发出的</h3>
+{% for m in sent %}
+<p><strong>发给：{{ m.receiver.username }}</strong> - {{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+<p>{{ m.content }}</p>
+<a href="{{ url_for('message_thread', msg_id=m.id) }}">查看对话/回复</a>
+<hr>
+{% else %}
+<p>暂无发出私信</p>
+{% endfor %}
+{% endblock %}

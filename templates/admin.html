@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>管理员后台 - 举报列表</h2>
+<table border="1" cellpadding="6">
+    <tr>
+        <th>举报ID</th>
+        <th>商品标题</th>
+        <th>理由</th>
+        <th>操作</th>
+    </tr>
+    {% for r in reports %}
+    <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.item.title }}</td>
+        <td>{{ r.reason }}</td>
+        <td>
+            <a href="{{ url_for('delete_item', item_id=r.item.id) }}"
+               onclick="return confirm('确认删除该商品？')">删除商品</a>
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="4">暂无待处理举报</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

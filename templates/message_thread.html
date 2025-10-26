@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>私信对话</h2>
+
+<!-- 原消息 -->
+<div style="border:1px solid #ccc;padding:10px;margin-bottom:10px;">
+    <strong>{{ root.sender.username }}</strong> -
+    {{ root.created_at.strftime('%Y-%m-%d %H:%M') }}<br>
+    {{ root.content }}
+</div>
+
+<!-- 回复列表 -->
+{% for r in replies %}
+<div style="margin-left:20px;border-left:3px solid #4CAF50;padding-left:10px;margin-bottom:8px;">
+    <strong>{{ r.sender.username }}</strong> -
+    {{ r.created_at.strftime('%Y-%m-%d %H:%M') }}<br>
+    {{ r.content }}
+</div>
+{% endfor %}
+
+<!-- 快速回复框 -->
+<hr>
+<form action="{{ url_for('reply_message') }}" method="POST">
+    <textarea name="content" placeholder="输入回复内容" required></textarea><br>
+    <input type="hidden" name="receiver_id" value="{{ root.sender_id if session.user_id == root.receiver_id else root.receiver_id }}">
+    <input type="hidden" name="reply_to_id" value="{{ root.id }}">
+    <button type="submit">发送回复</button>
+</form>
+{% endblock %}

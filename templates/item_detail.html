@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+<h2>{{ item.title }}</h2>
+
+<!-- 商品信息 -->
+{% if item.image_url %}
+    <img src="{{ url_for('static', filename='uploads/' + item.image_url) }}" width="300" alt="商品图片">
+{% endif %}
+<p>价格：<strong>¥{{ item.price }}</strong></p>
+<p>分类：{{ item.category }}</p>
+<p>描述：{{ item.description }}</p>
+<p>卖家：{{ item.seller.username }}</p>
+<p>发布时间：{{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+
+<hr>
+<!-- 私信区域 -->
+{% if session.user_id and session.user_id != item.seller_id %}
+    <h3>私信卖家</h3>
+    <form action="{{ url_for('send_message') }}" method="POST">
+        <textarea name="content" placeholder="输入私信内容" required></textarea><br>
+        <input type="hidden" name="receiver_id" value="{{ item.seller_id }}">
+        <input type="hidden" name="item_id" value="{{ item.id }}">
+        <button type="submit">发送</button>
+    </form>
+{% elif session.user_id == item.seller_id %}
+    <p><em>这是您自己的商品，</em><a href="{{ url_for('index') }}">返回首页</a></p>
+{% else %}
+    <p><a href="{{ url_for('login') }}">登录</a>后可私信卖家</p>
+{% endif %}
+
+<hr>
+<!-- 举报区域 -->
+{% if session.user_id and session.user_id != item.seller_id %}
+    <form action="{{ url_for('report_item', item_id=item.id) }}" method="POST" style="display:inline;">
+        <select name="reason" required>
+            <option value="">请选择举报理由</option>
+            <option value="虚假商品">虚假商品</option>
+            <option value="重复发布">重复发布</option>
+            <option value="涉嫌欺诈">涉嫌欺诈</option>
+            <option value="不当内容">不当内容</option>
+        </select>
+        <button type="submit">举报</button>
+    </form>
+{% endif %}
+{% endblock %}
